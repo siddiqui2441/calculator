@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #1e1e2f;
+    }
+    .calculator {
+      background: #2e2e42;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    }
+    .display {
+      width: 320px;
+      height: 60px;
+      background: #1e1e2f;
+      color: #fff;
+      text-align: right;
+      font-size: 28px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding-right: 10px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      gap: 10px;
+    }
+    button {
+      height: 60px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #3b3b56;
+      color: white;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #50506d;
+    }
+    .operator {
+      background: #ff9500;
+    }
+    .operator:hover {
+      background: #ffb84d;
+    }
+    .equal {
+      background: #1abc9c;
+      grid-column: span 2;
+    }
+    .equal:hover {
+      background: #24d1ad;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+
+    <div class="buttons">
+      <!-- Scientific Row -->
+      <button onclick="power2()">x²</button>
+      <button onclick="power3()">x³</button>
+      <button onclick="appendChar(Math.PI)">π</button>
+      <button onclick="sqrt()">√</button>
+
+      <!-- Normal Buttons -->
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="deleteChar()">DEL</button>
+      <button onclick="toggleSign()">±</button>
+      <button class="operator" onclick="appendChar('/')">÷</button>
+
+      <button onclick="appendChar('7')">7</button>
+      <button onclick="appendChar('8')">8</button>
+      <button onclick="appendChar('9')">9</button>
+      <button class="operator" onclick="appendChar('*')">×</button>
+
+      <button onclick="appendChar('4')">4</button>
+      <button onclick="appendChar('5')">5</button>
+      <button onclick="appendChar('6')">6</button>
+      <button class="operator" onclick="appendChar('-')">−</button>
+
+      <button onclick="appendChar('1')">1</button>
+      <button onclick="appendChar('2')">2</button>
+      <button onclick="appendChar('3')">3</button>
+      <button class="operator" onclick="appendChar('+')">+</button>
+
+      <button onclick="appendChar('0')">0</button>
+      <button onclick="appendChar('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function appendChar(char) {
+      display.value += char;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    function deleteChar() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    /* Scientific Functions */
+    function power2() {
+      if(display.value !== ""){
+        display.value = Math.pow(eval(display.value), 2);
+      }
+    }
+
+    function power3() {
+      if(display.value !== ""){
+        display.value = Math.pow(eval(display.value), 3);
+      }
+    }
+
+    function sqrt() {
+      if(display.value !== ""){
+        display.value = Math.sqrt(eval(display.value));
+      }
+    }
+
+    function toggleSign() {
+      if(display.value !== ""){
+        display.value = eval(display.value) * -1;
+      }
+    }
+  </script>
+
+</body>
+</html>
